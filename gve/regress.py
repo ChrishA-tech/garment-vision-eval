@@ -20,7 +20,8 @@ from typing import Dict, List
 
 from . import config as C
 
-DEFAULT_FLOORS = {"onnx_top1_agreement_min": 0.99, "leakage_groups_max": 0, "ece_max": 0.25}
+DEFAULT_FLOORS = {"onnx_top1_agreement_min": 0.99, "leakage_groups_max": 0, "ece_max": 0.25,
+                  "test_fraction_min": 0.10}
 
 
 def load_floors(path: Path = None) -> Dict:
@@ -57,6 +58,12 @@ def compare(candidate: Dict, baseline: Dict, tolerance: float = 0.01, consistenc
     onnx = candidate.get("onnx")
     if onnx and onnx.get("top1_agreement", 1) < floors["onnx_top1_agreement_min"]:
         fails.append(f"ONNX top-1 agreement {onnx['top1_agreement']:.4f} < {floors['onnx_top1_agreement_min']}")
+    sizes = candidate.get("data", {}).get("split_sizes")
+    if sizes and sum(sizes.values()):
+        frac = sizes.get("test", 0) / sum(sizes.values())
+        if frac < floors["test_fraction_min"]:
+            fails.append(f"test split is {frac:.1%} of the data (< {floors['test_fraction_min']:.0%}): too few "
+                         "test images for reliable metrics")
     leak = candidate.get("data", {}).get("leakage_cross_split_groups", 0)
     if leak > floors["leakage_groups_max"]:
         fails.append(f"{leak} near-duplicate groups span two splits (leakage)")

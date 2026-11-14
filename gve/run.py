@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import warnings
 import platform
 import shutil
 import time
@@ -20,6 +21,10 @@ import numpy as np
 
 from . import config as C
 from .data import build, load_curated
+
+# NumPy 2 + Apple Accelerate emit spurious floating-point warnings from matmul on Apple Silicon; results are
+# unaffected (all metrics are finite and checked), so they are silenced to keep the run log readable.
+warnings.filterwarnings("ignore", message=r".*encountered in matmul", category=RuntimeWarning)
 from .evaluate import evaluate
 from .images import PERTURBATIONS, decode, to_uint8
 from .models import CNNPredictor, HFEncoder, LinearProbe, ZeroShot, device
@@ -66,7 +71,8 @@ def run(max_images=None, epochs: int = 6, encoders=(C.CLIP_ID, C.SIGLIP_ID), n_b
                  "machine": f"{platform.system()} {platform.machine()}", "labels": labels,
                  "data": {k: card[k] for k in ("final_rows", "split_sizes", "leakage_cross_split_groups",
                                                "exact_duplicates_removed", "near_duplicate_groups",
-                                               "near_duplicate_groups_with_label_conflicts") if k in card},
+                                               "near_duplicate_groups_with_label_conflicts", "near_duplicate_detection",
+                                               "split_fractions") if k in card},
                  "models": {}, "errors": {}}
 
     # ---------------------------------------------------------- vision-language models

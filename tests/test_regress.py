@@ -46,3 +46,11 @@ def test_cli_exit_codes(tmp_path):
     c.write_text(json.dumps(worse))
     assert main(["--candidate", str(b), "--baseline", str(b)]) == 0
     assert main(["--candidate", str(c), "--baseline", str(b)]) == 1
+
+
+def test_small_test_split_fails_gate():
+    c = copy.deepcopy(BASE)
+    c["data"]["split_sizes"] = {"train": 18000, "val": 2900, "test": 427}
+    assert any("test split" in f for f in compare(c, BASE))
+    c["data"]["split_sizes"] = {"train": 14000, "val": 3000, "test": 3000}
+    assert compare(c, BASE) == []

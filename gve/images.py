@@ -35,6 +35,17 @@ def dhash(img: Image.Image, size: int = 8) -> int:
     return int("".join("1" if b else "0" for b in bits), 2)
 
 
+def dhash256(img: Image.Image) -> np.ndarray:
+    """256-bit difference hash as 4 uint64 words (16x16 gradients): far fewer collisions than 64 bits."""
+    g = np.asarray(square_pad(img).convert("L").resize((17, 16), Image.BILINEAR), dtype=np.int16)
+    return np.packbits((g[:, 1:] > g[:, :-1]).flatten()).view(">u8").astype(np.uint64)
+
+
+def thumb(img: Image.Image, size: int = 16) -> np.ndarray:
+    """Small RGB thumbnail used to confirm near-duplicates pixel by pixel."""
+    return np.asarray(square_pad(img).resize((size, size), Image.BILINEAR), dtype=np.uint8)
+
+
 def hamming(a: int, b: int) -> int:
     return bin(a ^ b).count("1")
 

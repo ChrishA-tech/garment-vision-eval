@@ -56,7 +56,7 @@ def make_raw(n=600, seed=0) -> pd.DataFrame:
     base = rows[5]
     rows.append({**base, "id": 10_001})                                      # exact duplicate
     near = Image.open(io.BytesIO(base["image"]["bytes"]))
-    rows.append({**base, "id": 10_002, "baseColour": "Blue", "image": {"bytes": jpeg(near, 40), "path": None}})  # near dup, conflicting label
+    rows.append({**base, "id": 10_002, "baseColour": "Red", "image": {"bytes": jpeg(near, 40), "path": None}})  # near dup, conflicting label
     rows.append({**base, "id": 10_003, "image": {"bytes": b"not an image", "path": None}})                       # corrupt
     for k in range(3):                                                         # rare class
         rows.append({**base, "id": 10_010 + k, "articleType": "Kurtas",

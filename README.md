@@ -19,12 +19,12 @@ Full report: [`results/report.md`](results/report.md). Data card: [`results/data
 
 | Part | File | What it does |
 |---|---|---|
-| Data curation | `gve/data.py` | Downloads the dataset from Hugging Face; drops unreadable images; removes exact duplicates (md5); groups near-duplicate photos (dHash, Hamming ≤ 4) so a group never spans train/val/test; counts groups with conflicting labels (suspected label noise); masks long-tail classes per attribute; writes a data card |
+| Data curation | `gve/data.py` | Downloads the dataset from Hugging Face; drops unreadable images; removes exact duplicates (md5); groups near-duplicate photos (256-bit dHash candidates confirmed by a pixel check; look-alike chains over 25 images dissolved) so a group never spans train/val/test, and fails the build if the test split is under 10%; counts groups with conflicting labels (suspected label noise); masks long-tail classes per attribute; writes a data card |
 | Zero-shot VLMs | `gve/models.py` | CLIP ViT-B/32 and SigLIP base: image vs prompt-ensemble text similarity, no training |
 | Linear probes | `gve/models.py` | Logistic regression on frozen CLIP / SigLIP embeddings; C chosen on the validation split |
 | Fine-tuned CNN | `gve/models.py` | ImageNet ResNet-18 with one head per attribute, trained on Apple Silicon (MPS), best epoch by validation macro-F1, temperature scaling per attribute fitted on validation |
 | Evaluation framework | `gve/metrics.py`, `gve/evaluate.py` | Accuracy, macro-F1, balanced accuracy, expected calibration error, 95% bootstrap intervals, per-class F1, top confusions; robustness (blur, brightness, crop, flip, JPEG) and consistency (share of predictions unchanged) |
-| Regression gate | `gve/regress.py`, `thresholds.yaml` | Fails if accuracy, macro-F1 or consistency drop beyond tolerance against `results/baseline.json`, if ONNX disagrees with PyTorch, if any near-duplicate group leaks across splits, or if the deployed model is badly calibrated. Runs in CI |
+| Regression gate | `gve/regress.py`, `thresholds.yaml` | Fails if accuracy, macro-F1 or consistency drop beyond tolerance against `results/baseline.json`, if ONNX disagrees with PyTorch, if any near-duplicate group leaks across splits, if the test split is under 10% of the data, or if the deployed model is badly calibrated. Runs in CI |
 | Deployment | `gve/export.py`, `gve/api.py`, `Dockerfile` | ONNX export with a parity check and CPU latency benchmark; FastAPI `/predict` on ONNX Runtime (no PyTorch in the image) |
 | Tracking | `gve/tracking.py` | Each run logged to MLflow (`mlflow ui` to browse) |
 | Diffusion experiment | `gve/diffusion_aug.py`, `notebooks/diffusion_augmentation_colab.ipynb` | SD-Turbo images for the rarest article types on a free Colab GPU: CLIP score, realism gap (Fréchet distance in CLIP space vs a real-vs-real reference), and whether they help a probe on the real test split |
@@ -36,7 +36,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m gve.run              # download, curate, train, evaluate, export, report (Apple Silicon: ~20-40 min)
 python -m gve.regress          # regression gate: compare results/metrics.json with results/baseline.json
-pytest -q                      # 22 tests on synthetic images (no downloads)
+pytest -q                      # 26 tests on synthetic images (no downloads)
 uvicorn gve.api:app            # then: curl -F "file=@garment.jpg" localhost:8000/predict
 docker build -t garment-api . && docker run -p 8000:8000 garment-api
 ```
