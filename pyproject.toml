@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garment-vision-eval"
+version = "0.1.0"
+description = "Garment attribute recognition with an evaluation-first workflow: curation, VLM vs probe vs fine-tuned CNN, calibration, robustness, regression gate, ONNX + FastAPI."
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas", "pyarrow", "pillow", "scipy", "scikit-learn", "huggingface_hub",
+                "transformers", "sentencepiece", "protobuf", "torch", "torchvision", "onnx", "onnxruntime",
+                "fastapi", "uvicorn", "python-multipart"]
+
+[tool.setuptools]
+packages = ["gve"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]

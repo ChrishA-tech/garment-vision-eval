@@ -1,0 +1,6 @@
+numpy
+pillow
+onnxruntime
+fastapi
+uvicorn
+python-multipart

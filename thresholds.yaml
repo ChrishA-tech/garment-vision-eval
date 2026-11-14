@@ -1,0 +1,4 @@
+# Absolute floors checked by `python -m gve.regress` (relative checks use results/baseline.json).
+onnx_top1_agreement_min: 0.99   # exported model must agree with PyTorch on >= 99% of test predictions
+leakage_groups_max: 0           # no near-duplicate photo group may span train/val/test
+ece_max: 0.25                   # expected calibration error ceiling for the deployed (ONNX) model

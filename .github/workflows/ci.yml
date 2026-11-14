@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install (CPU PyTorch)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pandas pyarrow pillow scipy scikit-learn huggingface_hub onnx onnxruntime fastapi httpx python-multipart pytest
+      - name: Tests
+        run: pytest -q
+      - name: Regression gate on the committed results
+        run: |
+          if [ -f results/metrics.json ]; then python -m gve.regress; else echo "No results committed yet"; fi
