@@ -1,0 +1,200 @@
+{
+  "source": "ashraq/fashion-product-images-small",
+  "raw_rows": 44072,
+  "garment_rows": 21361,
+  "dropped_unreadable_or_tiny": 0,
+  "exact_duplicates_removed": 733,
+  "exact_duplicate_label_conflicts": 42,
+  "near_duplicate_detection": {
+    "hash_candidate_pairs": 37871723,
+    "pixel_confirmed_pairs": 33588,
+    "oversized_groups_dissolved": 8,
+    "largest_dissolved_group": 1252,
+    "largest_group": 22
+  },
+  "near_duplicate_groups": 642,
+  "images_in_near_duplicate_groups": 1689,
+  "near_duplicate_groups_with_label_conflicts": 381,
+  "classes": {
+    "articleType": {
+      "kept": [
+        "Bra",
+        "Briefs",
+        "Dresses",
+        "Jackets",
+        "Jeans",
+        "Kurtas",
+        "Sarees",
+        "Shirts",
+        "Shorts",
+        "Sweaters",
+        "Sweatshirts",
+        "Tops",
+        "Track Pants",
+        "Trousers",
+        "Tshirts"
+      ],
+      "masked_rows": 2411,
+      "missing_rows": 2411
+    },
+    "baseColour": {
+      "kept": [
+        "Beige",
+        "Black",
+        "Blue",
+        "Brown",
+        "Green",
+        "Grey",
+        "Navy Blue",
+        "Pink",
+        "Purple",
+        "Red",
+        "White",
+        "Yellow"
+      ],
+      "masked_rows": 2562,
+      "missing_rows": 2562
+    },
+    "usage": {
+      "kept": [
+        "Casual",
+        "Ethnic",
+        "Formal",
+        "Sports"
+      ],
+      "masked_rows": 44,
+      "missing_rows": 44
+    }
+  },
+  "leakage_cross_split_groups": 0,
+  "split_sizes": {
+    "train": 14449,
+    "val": 3092,
+    "test": 3087
+  },
+  "final_rows": 20628,
+  "class_counts": {
+    "articleType": {
+      "train": {
+        "Tshirts": 4797,
+        "Shirts": 2050,
+        "Kurtas": 1286,
+        "Tops": 1165,
+        "Briefs": 591,
+        "Jeans": 404,
+        "Trousers": 370,
+        "Shorts": 349,
+        "Bra": 337,
+        "Dresses": 314,
+        "Sarees": 299,
+        "Track Pants": 214,
+        "Sweatshirts": 202,
+        "Sweaters": 193,
+        "Jackets": 178
+      },
+      "val": {
+        "Tshirts": 1027,
+        "Shirts": 441,
+        "Kurtas": 281,
+        "Tops": 250,
+        "Briefs": 127,
+        "Jeans": 87,
+        "Trousers": 79,
+        "Shorts": 75,
+        "Bra": 69,
+        "Dresses": 67,
+        "Sarees": 64,
+        "Track Pants": 45,
+        "Sweatshirts": 43,
+        "Sweaters": 42,
+        "Jackets": 39
+      },
+      "test": {
+        "Tshirts": 1041,
+        "Shirts": 435,
+        "Kurtas": 277,
+        "Tops": 251,
+        "Briefs": 127,
+        "Jeans": 90,
+        "Trousers": 79,
+        "Shorts": 76,
+        "Bra": 71,
+        "Sarees": 64,
+        "Dresses": 58,
+        "Track Pants": 45,
+        "Sweaters": 42,
+        "Jackets": 38,
+        "Sweatshirts": 38
+      }
+    },
+    "baseColour": {
+      "train": {
+        "Blue": 2277,
+        "Black": 2144,
+        "White": 1881,
+        "Grey": 1100,
+        "Green": 988,
+        "Red": 959,
+        "Navy Blue": 861,
+        "Pink": 721,
+        "Purple": 655,
+        "Brown": 410,
+        "Yellow": 387,
+        "Beige": 221
+      },
+      "val": {
+        "Black": 511,
+        "Blue": 485,
+        "White": 391,
+        "Green": 228,
+        "Grey": 227,
+        "Red": 203,
+        "Navy Blue": 187,
+        "Pink": 176,
+        "Purple": 138,
+        "Yellow": 75,
+        "Brown": 62,
+        "Beige": 55
+      },
+      "test": {
+        "Blue": 518,
+        "Black": 455,
+        "White": 387,
+        "Grey": 262,
+        "Red": 206,
+        "Green": 192,
+        "Navy Blue": 181,
+        "Purple": 164,
+        "Pink": 153,
+        "Brown": 86,
+        "Yellow": 63,
+        "Beige": 57
+      }
+    },
+    "usage": {
+      "train": {
+        "Casual": 10458,
+        "Ethnic": 2097,
+        "Sports": 1117,
+        "Formal": 751
+      },
+      "val": {
+        "Casual": 2248,
+        "Ethnic": 429,
+        "Sports": 237,
+        "Formal": 167
+      },
+      "test": {
+        "Casual": 2247,
+        "Ethnic": 433,
+        "Sports": 240,
+        "Formal": 160
+      }
+    }
+  },
+  "split_fractions": {
+    "train": 0.7005,
+    "val": 0.1499,
+    "test": 0.1497
+  }
+}

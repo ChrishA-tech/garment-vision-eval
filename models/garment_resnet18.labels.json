@@ -1,0 +1,42 @@
+{
+  "labels": {
+    "articleType": [
+      "Bra",
+      "Briefs",
+      "Dresses",
+      "Jackets",
+      "Jeans",
+      "Kurtas",
+      "Sarees",
+      "Shirts",
+      "Shorts",
+      "Sweaters",
+      "Sweatshirts",
+      "Tops",
+      "Track Pants",
+      "Trousers",
+      "Tshirts"
+    ],
+    "baseColour": [
+      "Beige",
+      "Black",
+      "Blue",
+      "Brown",
+      "Green",
+      "Grey",
+      "Navy Blue",
+      "Pink",
+      "Purple",
+      "Red",
+      "White",
+      "Yellow"
+    ],
+    "usage": [
+      "Casual",
+      "Ethnic",
+      "Formal",
+      "Sports"
+    ]
+  },
+  "size": 128
+}
