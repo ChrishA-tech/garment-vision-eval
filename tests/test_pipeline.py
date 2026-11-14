@@ -20,6 +20,7 @@ def result(tmp_path_factory):
     mp.setattr(C, "ROOT", root)
     mp.setattr(C, "MIN_CLASS_COUNT", {"articleType": 20, "baseColour": 20, "usage": 20})
     mp.setattr(C, "IMG_SIZE", 64)
+    mp.setattr("gve.models.device", lambda: "cpu")   # CPU: same numerics as CI and the ONNX check
     mp.setattr(R, "make_encoder", lambda mid: FakeEncoder(mid.split("/")[-1]))
     (root / "README.md").write_text("# x\n<!-- RESULTS:START -->\nold\n<!-- RESULTS:END -->\n")
     from gve.data import build
@@ -53,7 +54,8 @@ def test_models_learn_the_synthetic_task(result):
 def test_onnx_parity_report_readme_and_gate(result):
     res, code, root = result
     assert res["onnx"]["top1_agreement"] >= 0.99
-    assert code == 0                                        # first run becomes the baseline and passes
+    from gve.regress import compare, load_floors
+    assert code == 0, compare(res, res, floors=load_floors())   # first run becomes the baseline and passes
     assert (root / "results" / "baseline.json").exists()
     readme = (root / "README.md").read_text()
     assert "Robustness of the deployed model" in readme and "old" not in readme
