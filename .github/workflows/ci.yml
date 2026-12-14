@@ -2,6 +2,12 @@ name: CI
 on: [push, pull_request]
 jobs:
   test:
+    # Keep synthetic data hashes and CPU reductions reproducible across runners.
+    env:
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
     runs-on: ubuntu-latest
     strategy:
       matrix:
